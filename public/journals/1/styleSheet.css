@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+    /* Color Palette derived from Figma */
+    --bg-main: #F5E8C7;
+    --primary-dark: #363062;
+    --secondary-blue: #818FB4;
+    --border-accent: #435585;
+    --text-white: #FFFFFF;
+    --text-dark: #000000;
+    --font-base: 'Inter', sans-serif;
+}
+
+/* =========================================
+   Global & Body
+   ========================================= */
+body {
+    background-color: var(--bg-main);
+    font-family: var(--font-base);
+    color: var(--primary-dark);
+}
+
+a {
+    color: var(--primary-dark);
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+a:hover {
+    color: var(--secondary-blue);
+}
+
+/* =========================================
+   Header Navbar
+   ========================================= */
+.pkp_structure_head {
+    background-color: var(--primary-dark);
+    border-bottom: 5px solid var(--border-accent);
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.pkp_site_name .is_text {
+    color: var(--text-white);
+    font-weight: 700;
+    font-size: 2rem; /* Adjusted for responsive */
+}
+
+/* Primary Navigation (Home, Archives, etc) */
+.pkp_navigation_primary > li > a {
+    color: var(--text-white);
+    font-weight: 400;
+    font-size: 15px;
+}
+
+.pkp_navigation_primary > li > a:hover,
+.pkp_navigation_primary > li > a:focus {
+    color: var(--bg-main);
+}
+
+/* User Navigation (Register, Login) */
+.pkp_navigation_user > li > a {
+    color: var(--text-white);
+    font-weight: 700;
+    border-radius: 5px;
+    padding: 10px 15px;
+}
+
+.pkp_navigation_user > li.register > a {
+    border: 1px solid var(--secondary-blue);
+}
+
+.pkp_navigation_user > li.login > a {
+    background-color: var(--secondary-blue);
+    color: var(--text-dark);
+}
+
+/* =========================================
+   Main Content Area (Panels / Blocks)
+   ========================================= */
+/* Targeting content wrappers to mimic the Figma blocks */
+.homepage_about, 
+.current_issue, 
+.pkp_page_index .cmp_announcements {
+    background-color: var(--secondary-blue);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    color: var(--text-white);
+}
+
+.homepage_about h2, 
+.current_issue h2 {
+    color: var(--text-white);
+    font-weight: 700;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--primary-dark);
+    padding-bottom: 10px;
+}
+
+/* =========================================
+   Sidebar Blocks (About, Downloads, Indexing)
+   ========================================= */
+.pkp_block {
+    background-color: var(--secondary-blue);
+    border-radius: 10px;
+    margin-bottom: 25px;
+    color: var(--text-white);
+    overflow: hidden; /* For smooth borders */
+}
+
+.pkp_block .title {
+    background-color: transparent;
+    color: var(--text-white);
+    font-weight: 700;
+    font-size: 16px;
+    border-bottom: 1px solid var(--primary-dark);
+    padding: 15px 20px;
+    margin: 0;
+}
+
+.pkp_block .content {
+    padding: 20px;
+}
+
+.pkp_block .content a {
+    color: var(--text-white);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.pkp_block .content a:hover {
+    text-decoration: underline;
+}
+
+/* Specific Sidebar Blocks mimicking Figma */
+.pkp_block.block_make_submission a {
+    background-color: var(--primary-dark);
+    color: var(--text-white);
+    border-radius: 5px;
+    padding: 10px;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* Indexing Images styling */
+.pkp_block .content img {
+    background-color: var(--text-white);
+    border-radius: 10px;
+    padding: 5px;
+    margin-bottom: 10px;
+    width: 100%;
+    height: auto;
+}
+
+/* =========================================
+   Buttons
+   ========================================= */
+.cmp_button, 
+.btn {
+    background-color: var(--primary-dark);
+    color: var(--text-white);
+    border-radius: 5px;
+    font-family: var(--font-base);
+    font-weight: 700;
+    border: none;
+    padding: 10px 20px;
+}
+
+.cmp_button:hover, 
+.btn:hover {
+    background-color: var(--border-accent);
+    color: var(--text-white);
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+.pkp_structure_footer {
+    background-color: var(--primary-dark);
+    color: var(--text-white);
+    padding: 40px 35px;
+    margin-top: 50px;
+}
+
+.pkp_structure_footer h2,
+.pkp_structure_footer p {
+    color: var(--text-white);
+}
+
+.pkp_structure_footer a {
+    color: var(--secondary-blue);
+}
+
+.pkp_structure_footer a:hover {
+    color: var(--bg-main);
+}
+
+.custom-submission-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px 45px;
+    gap: 15px;
+    background-color: #818FB4;
+    border-radius: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.custom-submission-block a.submission-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    color: #FFFFFF !important;
+    text-decoration: none;
+}
+
+.custom-submission-block .submission-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* Menghapus padding/background bawaan OJS khusus untuk custom block */
+.pkp_block.block_custom {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Desain Container Utama */
+.custom-block-container {
+    display: flex;
+    flex-direction: column;
+    padding: 5px 0px 15px; /* Sesuai instruksi Figma */
+    gap: 15px;
+    background-color: #818FB4;
+    border-radius: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 25px;
+}
+
+/* Desain Judul (Header) & Garis Bawah */
+.custom-block-header {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    border-bottom: 1px solid #363062;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.custom-block-header span {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #FFFFFF;
+}
+
+/* Desain Area Konten */
+.custom-block-content {
+    display: flex;
+    flex-direction: column;
+    padding: 0px 45px;
+    gap: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Desain Link & Teks */
+.custom-block-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    color: #FFFFFF !important;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.custom-block-item:hover {
+    opacity: 0.8; /* Efek meredup sedikit saat disentuh kursor */
+}
+
+.custom-block-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 19px;
+}
