@@ -1,0 +1,11 @@
+1778938261a:4:{s:12:"blockContent";a:1:{s:2:"id";s:1448:"<div class="custom-editor-block">
+<div class="editor-block-header">
+<div class="tab-active">About us</div>
+<div class="tab-inactive">Message From Editor</div>
+</div>
+<div class="editor-block-body">
+<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+<p>Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source.</p>
+<div class="editor-block-buttons"><a class="btn-submit" href="LINK_SUBMIT_DISINI">Submit Paper Online</a> <a class="btn-process" href="LINK_PUBLICATION_PROCESS_DISINI">Know About Publication Process</a></div>
+</div>
+</div>";}s:10:"blockTitle";a:1:{s:2:"id";s:5:"About";}s:7:"enabled";b:1;s:8:"showName";N;}

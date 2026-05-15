@@ -292,3 +292,582 @@ a:hover {
     font-size: 16px;
     line-height: 19px;
 }
+
+/* 1. Paksa hilangkan padding bawaan OJS di dalam custom block agar tidak double */
+.pkp_block.block_custom .content {
+    padding: 0 !important;
+}
+
+/* 2. Update style kotak utama agar rata 100% mengikuti sidebar */
+.custom-submission-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px 25px; /* Sesuaikan jarak kiri-kanan agar teks sejajar dengan desain bawahnya */
+    gap: 15px;
+    background-color: var(--secondary-blue);
+    border-radius: 10px;
+    width: 100%; 
+    box-sizing: border-box;
+    margin: 0 !important; /* Hapus margin auto jika sebelumnya ada, agar rata kiri */
+}
+
+/* 3. Paksa hapus spasi/margin enter bawaan dari tag <p> OJS */
+.custom-submission-block .info-text {
+    font-family: var(--font-base);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    color: var(--text-white);
+    margin: 0 !important; /* !important ini kunci agar tidak ditimpa OJS */
+    padding: 0 !important;
+}
+
+.custom-about-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 25px; 
+    gap: 15px;
+    background-color: var(--secondary-blue);
+    border-radius: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 25px; /* Jarak dengan blok di bawahnya */
+}
+
+/* Mengatur baris ikon dan teks */
+.custom-about-menu .about-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    width: 100%;
+    transition: opacity 0.2s ease;
+}
+
+.custom-about-menu .about-item:hover {
+    opacity: 0.7; /* Efek transparan sedikit saat disorot */
+    text-decoration: none;
+}
+
+/* Mengatur ukuran dan warna ikon */
+.custom-about-menu .about-icon {
+    font-size: 28px; /* Menyesuaikan ukuran ikon sekitar 30px di Figma */
+    color: var(--text-white);
+    flex-shrink: 0; /* Mencegah ikon mengecil */
+}
+
+/* Mengatur teks menu */
+.custom-about-menu .about-text {
+    font-family: var(--font-base);
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-white);
+    line-height: 1.2;
+}
+
+.custom-block-container {
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 25px 0; /* Atas 0 karena header mentok atas, bawah 25px */
+    gap: 15px;
+    background-color: var(--secondary-blue);
+    border-radius: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 25px 0 !important; /* Jarak dengan blok di bawahnya */
+    overflow: hidden; /* Penting: agar sudut atas tidak tajam menimpa border-radius */
+}
+
+/* Header (Garis & Judul) */
+.custom-block-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--primary-dark);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.custom-block-header span {
+    font-family: var(--font-base);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-white);
+    margin: 0;
+}
+
+/* Area Konten (Daftar Link) */
+.custom-block-content {
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px; /* Jarak kiri-kanan disesuaikan menjadi 20px agar pas di sidebar */
+    gap: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Item Link */
+.custom-block-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: var(--text-white) !important;
+    transition: opacity 0.2s ease;
+}
+
+.custom-block-item:hover {
+    opacity: 0.7; /* Sedikit meredup saat kursor diarahkan */
+    text-decoration: none;
+}
+
+/* Ikon Download */
+.custom-block-icon {
+    font-size: 32px; /* Sesuai instruksi Figma 32x32 */
+    color: var(--text-white);
+    flex-shrink: 0; /* Mencegah ikon menjadi lonjong */
+}
+
+/* Teks Download */
+.custom-block-text {
+    font-family: var(--font-base);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-white);
+    margin: 0 !important;
+}
+
+.custom-indexing-content {
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px; /* Menyesuaikan agar pas di sidebar, sama seperti Downloads */
+    gap: 15px; /* Jarak antar logo */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Kotak Putih Pembungkus Logo */
+.indexing-item {
+    display: block;
+    background-color: var(--text-white); /* Kotak putih */
+    border-radius: 10px; /* Sudut melengkung 10px */
+    padding: 10px; /* Jarak dari batas kotak putih ke logo */
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center; /* Memastikan logo di tengah */
+    transition: transform 0.2s ease, opacity 0.2s ease; /* Efek transisi halus */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Sedikit bayangan opsional */
+}
+
+/* Efek saat logo disorot (hover) */
+.indexing-item:hover {
+    transform: translateY(-3px); /* Logo akan sedikit terangkat */
+    opacity: 0.9;
+}
+
+/* Pengaturan Gambar Logo agar Responsif */
+.indexing-item img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* 1. TRIK AGAR FOOTER FILL (FULL-WIDTH) DENGAN RAPI */
+.pkp_structure_footer_wrapper {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 !important;
+    background-color: #363062;
+    margin-top: 40px; 
+}
+
+/* 2. MENYEMBUNYIKAN LOGO OJS / PKP */
+.pkp_brand_footer {
+    display: none !important;
+}
+
+/* 3. MENGATUR TINGGI (HEIGHT) AGAR LEBIH PENDEK */
+.ojs-custom-footer {
+    background-color: #363062;
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    padding: 20px 0; /* Padding atas bawah diperkecil drastis menjadi 20px */
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.footer-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Jarak antar baris dipersempit */
+    max-width: 1100px; /* Batas lebar teks agar tidak terlalu ke ujung */
+    margin: 0 auto; /* Posisi teks di tengah layar besar */
+    width: 100%;
+    padding: 0 30px; /* Jarak aman teks dari tepi kiri-kanan */
+}
+
+/* PENGATURAN TEKS (Ukuran tetap proporsional) */
+.footer-heading {
+    font-weight: 700;
+    font-size: 18px; 
+    line-height: 1.3;
+    margin: 0;
+    color: #FFFFFF;
+}
+
+.contact-heading {
+    margin-top: 5px; /* Jarak atas contact us diperkecil */
+    font-size: 18px; 
+}
+
+.footer-publisher, 
+.footer-address {
+    display: flex;
+    flex-direction: column;
+    gap: 2px; /* Sangat rapat antar baris */
+}
+
+.footer-publisher p, 
+.footer-address p {
+    font-weight: 400;
+    font-size: 14px; 
+    line-height: 1.4;
+    margin: 0;
+    color: #E2E8F0; 
+}
+
+/* RESPONSIVITAS HP */
+@media screen and (max-width: 768px) {
+    .ojs-custom-footer { padding: 20px 0; }
+    .footer-content-wrapper { padding: 0 20px; gap: 10px; }
+    .footer-heading { font-size: 16px; }
+    .contact-heading { font-size: 16px; }
+    .footer-publisher p, .footer-address p { font-size: 13px; }
+}
+
+/* =========================================
+   Custom About & Message Editor Block
+   ========================================= */
+.custom-editor-block {
+    background-color: var(--secondary-blue);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 25px;
+    overflow: hidden; /* Mencegah sudut background tab keluar dari radius */
+}
+
+/* Header Container */
+.editor-block-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border-bottom: 1px solid var(--primary-dark);
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+/* Tab Kiri (Active) */
+.editor-block-header .tab-active {
+    background-color: var(--primary-dark);
+    color: var(--text-white);
+    font-family: var(--font-base);
+    font-weight: 600;
+    font-size: 20px;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tab Kanan (Inactive) */
+.editor-block-header .tab-inactive {
+    color: var(--text-white);
+    font-family: var(--font-base);
+    font-weight: 600;
+    font-size: 20px;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Konten Paragraf */
+.editor-block-body {
+    padding: 30px 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.editor-block-body p {
+    font-family: var(--font-base);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: justify;
+    color: var(--text-white);
+    margin: 0 !important; /* Mencegah bentrok dengan margin bawaan tag <p> OJS */
+}
+
+/* Area Tombol */
+.editor-block-buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    margin-top: 10px;
+    flex-wrap: wrap; /* Otomatis turun ke bawah jika layar sempit */
+}
+
+/* Style Tombol Kiri (Submit) */
+.editor-block-buttons .btn-submit {
+    background-color: var(--primary-dark);
+    color: var(--text-white) !important;
+    font-family: var(--font-base);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.editor-block-buttons .btn-submit:hover {
+    opacity: 0.8;
+    text-decoration: none;
+}
+
+/* Style Tombol Kanan (Publication Process) */
+.editor-block-buttons .btn-process {
+    background-color: var(--text-white);
+    color: var(--primary-dark) !important;
+    font-family: var(--font-base);
+    font-weight: 400;
+    font-size: 16px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.editor-block-buttons .btn-process:hover {
+    background-color: #E2E8F0; /* Sedikit abu-abu saat di-hover */
+    text-decoration: none;
+}
+
+/* Responsivitas HP */
+@media screen and (max-width: 768px) {
+    .editor-block-body {
+        padding: 20px;
+    }
+    .editor-block-header .tab-active,
+    .editor-block-header .tab-inactive {
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+    .editor-block-buttons {
+        flex-direction: column;
+    }
+    .editor-block-buttons a {
+        text-align: center;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+.custom-info-block {
+    background-color: var(--secondary-blue);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 25px;
+    overflow: hidden; /* Agar sudut background atas tidak keluar dari radius */
+}
+
+/* Header Kotak */
+.info-block-header {
+    display: flex;
+    align-items: center;
+    padding: 15px 35px;
+    border-bottom: 1px solid var(--primary-dark);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.info-block-header span {
+    font-family: var(--font-base);
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--text-white);
+    margin: 0;
+}
+
+/* Isi Body (Teks) */
+.info-block-body {
+    padding: 25px 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Jarak antar baris detail jurnal */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.info-block-body p {
+    font-family: var(--font-base);
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--text-white);
+    margin: 0 !important; /* Paksa hilangkan margin enter bawaan OJS */
+}
+
+.info-block-body strong {
+    font-weight: 700;
+}
+
+/* Style Khusus Bullet Point (Benefits) */
+.benefits-list {
+    font-family: var(--font-base);
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: justify;
+    color: var(--text-white);
+    margin: 0 !important;
+    padding-left: 20px !important; /* Jarak peluru (bullet) dari pinggir */
+}
+
+.benefits-list li {
+    margin-bottom: 5px;
+}
+
+/* Style Khusus Blok "Publication Procedure" */
+.publication-procedure-block .center-content {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px; /* Memberi jarak area kosong lebar sesuai desain Figma */
+    gap: 35px; /* Jarak antara teks dan tombol */
+}
+
+.publication-procedure-block p {
+    font-size: 16px;
+}
+
+/* Tombol "Click Here For More Detail" */
+.btn-detail {
+    background-color: var(--primary-dark);
+    color: var(--text-white) !important;
+    font-family: var(--font-base);
+    font-weight: 600;
+    font-size: 18px;
+    padding: 12px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+    display: inline-block;
+}
+
+.btn-detail:hover {
+    opacity: 0.8;
+    text-decoration: none;
+}
+
+/* Responsivitas untuk layar HP */
+@media screen and (max-width: 768px) {
+    .info-block-header {
+        padding: 15px 20px;
+    }
+    .info-block-header span {
+        font-size: 18px;
+    }
+    .info-block-body {
+        padding: 20px;
+    }
+    .publication-procedure-block .center-content {
+        padding: 40px 20px;
+    }
+    .btn-detail {
+        font-size: 16px;
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
+
+/* =========================================
+   Top Action Buttons (Current Issue, Reviewer, Archives)
+   ========================================= */
+.custom-action-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 25px; /* Jarak antara tombol dengan blok di bawahnya */
+}
+
+/* Desain per tombol */
+.action-btn {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--primary-dark);
+    border-radius: 10px;
+    text-decoration: none !important;
+    flex: 1; /* Membuat ketiga tombol lebarnya selalu sama rata */
+    min-height: 50px; /* Sesuai instruksi tinggi di Figma */
+    padding: 10px 15px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    
+    /* Pengaturan Teks */
+    font-family: var(--font-base);
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--text-white) !important;
+    line-height: 1.2;
+}
+
+/* Efek saat disentuh / hover */
+.action-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px); /* Tombol sedikit terangkat */
+}
+
+/* Ukuran Ikon SVG */
+.action-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* Responsivitas untuk Layar HP */
+@media screen and (max-width: 768px) {
+    .custom-action-buttons {
+        flex-direction: column; /* Ubah susunan jadi ke bawah */
+        gap: 15px;
+    }
+    .action-btn {
+        font-size: 18px; /* Teks sedikit dikecilkan di HP */
+        padding: 15px;
+    }
+}
+

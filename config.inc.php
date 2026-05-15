@@ -96,7 +96,7 @@ restful_urls = Off
 ; An empty string indicates that all hosts should be trusted (not recommended!)
 ; Example:
 ; allowed_hosts = '["myjournal.tld", "anotherjournal.tld", "mylibrary.tld"]'
-allowed_hosts = "[\"ojs_kel.test\"]"
+allowed_hosts = "[\"ojs_kel.test\", \"100.114.220.14\"]"
 
 ; Allow the X_FORWARDED_FOR header to override the REMOTE_ADDR as the source IP
 ; Set this to "On" if you are behind a reverse proxy and you control the
@@ -312,13 +312,13 @@ sendmail_path = "/usr/sbin/sendmail -bs"
 
 ; SMTP server settings
 ; smtp_server = mail.example.com
-; smtp_port = 25
+; smtp_port = 587
 
 ; Enable SMTP authentication
 ; Supported smtp_auth: ssl, tls (see PHPMailer SMTPSecure)
 ; smtp_auth = ssl
-; smtp_username = username
-; smtp_password = password
+; smtp_username = agneskatrinus@gmail.com
+; smtp_password = agista12345
 
 ; Enable suppressing SSL/TLS peer verification by SMTP transports
 ; Note: this is not recommended for security reasons
@@ -326,10 +326,10 @@ sendmail_path = "/usr/sbin/sendmail -bs"
 
 ; Allow envelope sender to be specified
 ; (may not be possible with some server configurations)
-; allow_envelope_sender = Off
+; allow_envelope_sender = On
 
 ; Default envelope sender to use if none is specified elsewhere
-; default_envelope_sender = my_address@my_host.com
+; default_envelope_sender = agneskatrinus@gmail.com
 
 ; Force the default envelope sender (if present)
 ; This is useful if setting up a site-wide no-reply address

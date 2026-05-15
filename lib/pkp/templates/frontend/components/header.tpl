@@ -76,14 +76,26 @@
 							{$primaryMenu}
 
 							{* Search form *}
-							{if $currentContext && $requestedPage !== 'search'}
-								<div class="pkp_navigation_search_wrapper">
-									<a href="{url page="search"}" class="pkp_search pkp_search_desktop">
-										<span class="fa fa-search" aria-hidden="true"></span>
-										{translate key="common.search"}
-									</a>
-								</div>
-							{/if}
+								{if $currentContext && $requestedPage !== 'search'}
+									<div class="pkp_navigation_search_wrapper">
+										
+										<form class="pkp_search" action="{url page="search" op="search"}" method="post" role="search" style="margin: 0; padding: 0; display: flex; justify-content: center; align-items: center;">
+											{csrf}
+											
+											<div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding: 10px 25px; width: 450px; height: 46px; background: #FFFFFF; box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); border-radius: 10px; box-sizing: border-box;">
+												
+												<input name="query" value="{$searchQuery|escape}" type="text" aria-label="{translate|escape key="common.searchQuery"}" placeholder="Search" style="border: none; outline: none; background: transparent; width: 100%; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 16px; color: rgba(0, 0, 0, 0.5); padding: 0;">
+
+												<button type="submit" style="background: transparent; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; margin-left: 15px;">
+													<svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+														<path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="#000000"/>
+													</svg>
+												</button>
+
+											</div>
+										</form>
+										</div>
+								{/if}
 						</div>
 					</div>
 					<div class="pkp_navigation_user_wrapper" id="navigationUserWrapper">

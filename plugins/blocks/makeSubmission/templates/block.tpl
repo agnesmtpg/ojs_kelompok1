@@ -1,20 +1,28 @@
 {**
  * plugins/blocks/makeSubmission/templates/block.tpl
- *
- * Copyright (c) 2014-2020 Simon Fraser University
- * Copyright (c) 2003-2020 John Willinsky
- * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
- *
- * Common site sidebar menu -- "Make a Submission" block.
+ * Fix 2: Menghilangkan border dan shadow bawaan pada link
  *}
-<div class="pkp_block block_make_submission">
-	<h2 class="pkp_screen_reader">
-		{translate key="plugins.block.makeSubmission.linkLabel"}
-	</h2>
+<div class="pkp_block block_make_submission" style="background: transparent !important; border: none !important; margin-bottom: 25px; padding: 0 !important; box-shadow: none !important;">
+    
+    <h2 class="title" style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 20px; line-height: 24px; color: #000000; margin-bottom: 15px; border: none !important; padding: 0 !important; background: transparent !important;">
+        Submission
+    </h2>
 
-	<div class="content">
-		<a class="block_make_submission_link" href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="submissions"}">
-			{translate key="plugins.block.makeSubmission.linkLabel"}
-		</a>
-	</div>
+    <div style="background-color: #818FB4; border-radius: 10px; padding: 25px 35px; display: flex; flex-direction: column; gap: 18px;">
+        
+        <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about" op="submissions"}" style="display: flex; flex-direction: row; align-items: center; gap: 15px; background: transparent !important; padding: 0 !important; text-align: left; text-decoration: none; border: none !important; box-shadow: none !important; outline: none !important;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
+                <path d="M14.06 9.02l.92.92L5.92 19H5v-.92l9.06-9.06M17.66 3c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29zm-3.6 3.19L3 17.25V21h3.75L17.81 9.94l-3.75-3.75z" fill="white"/>
+            </svg>
+            <span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 16px; color: #FFFFFF;">Make a submission</span>
+        </a>
+
+        <a href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="announcement"}" style="display: flex; flex-direction: row; align-items: center; gap: 15px; background: transparent !important; padding: 0 !important; text-align: left; text-decoration: none; border: none !important; box-shadow: none !important; outline: none !important;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
+                <path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.54.8 1.08 1.2 1.61.99-.74 2.24-1.68 3.2-2.41zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z" fill="white"/>
+            </svg>
+            <span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 16px; color: #FFFFFF;">News & Announcement</span>
+        </a>
+        
+    </div>
 </div>
